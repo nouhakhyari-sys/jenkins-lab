@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 7 Warm-Up Quiz · Jenkins Labs</title>
+<link rel="stylesheet" href="assets/style.css?v=27">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Jenkins Labs <span class="sub">CI/CD with Jenkins</span></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="sidenav">Pages</button>
+</header>
+<div class="layout">
+  <nav id="sidenav" aria-label="Lab pages"><a class="navhome" href="index.html">Module home</a><a class="navhome" href="handin.html">📥 How to hand in your work</a><div class="navlab">LAB 1 · Installing Jenkins</div><ol><li class=""><a href="lab1.html">Lab 1 home</a></li><li class=""><a href="1-before-you-start.html">1. Before you start</a></li><li class=""><a href="2-installation-channels.html">2. Installation channels</a></li><li class="sub"><a href="2-1-standalone-war.html">2.1 Standalone WAR</a></li><li class="sub"><a href="2-2-linux-packages.html">2.2 Linux packages</a></li><li class="sub"><a href="2-3-servlet-container.html">2.3 Servlet container</a></li><li class="sub"><a href="2-4-docker.html">2.4 Docker (lab path)</a></li><li class="sub"><a href="2-5-kubernetes.html">2.5 Kubernetes (Helm)</a></li><li class=""><a href="3-setup-wizard.html">3. Setup wizard</a></li><li class=""><a href="4-dashboard.html">4. Tour of the dashboard</a></li><li class=""><a href="5-checklist-and-help.html">5. Checklist and help</a></li></ol><div class="navlab">LAB 2 · Your First Pipeline</div><ol><li class=""><a href="lab2.html">Lab 2 home</a></li><li class=""><a href="lab2-0-stage-view-plugin.html">0. Stage View plugin</a></li><li class=""><a href="lab2-1-hello-world.html">1. Hello World</a></li><li class=""><a href="lab2-2-understanding-the-code.html">2. Understanding the code</a></li><li class=""><a href="lab2-3-shell-commands.html">3. Shell commands</a></li><li class=""><a href="lab2-4-explore-the-buttons.html">4. Explore the buttons</a></li><li class=""><a href="lab2-5-your-turn.html">5. Your turn</a></li><li class=""><a href="lab2-6-checklist-and-help.html">6. Checklist and help</a></li><li class=""><a href="lab2-7-bonus-pipeline-from-git.html">7. Bonus: pipeline from Git</a></li></ol><div class="navlab">LAB 3 · Build a Java Project</div><ol><li class=""><a href="lab3.html">Lab 3 home</a></li><li class=""><a href="lab3-1-java-project.html">1. The Java project</a></li><li class=""><a href="lab3-2-jenkinsfile-line-by-line.html">2. Jenkinsfile line by line</a></li><li class=""><a href="lab3-3-run-from-github.html">3. Run it from GitHub</a></li><li class=""><a href="lab3-4-plugins-at-work.html">4. Plugins at work</a></li><li class=""><a href="lab3-5-break-the-tests.html">5. Break the tests</a></li><li class=""><a href="lab3-6-your-own-pipeline.html">6. Your own pipeline</a></li><li class=""><a href="lab3-7-install-ansicolor.html">7. Install AnsiColor</a></li><li class=""><a href="lab3-8-email-notifications.html">8. Email notifications</a></li><li class=""><a href="lab3-9-checklist-and-help.html">9. Checklist and help</a></li></ol><div class="navlab">LAB 4 · Freestyle Projects and Blue Ocean</div><ol><li class=""><a href="lab4.html">Lab 4 home</a></li><li class=""><a href="lab4-1-freestyle-job.html">1. Freestyle job</a></li><li class=""><a href="lab4-2-freestyle-vs-pipeline.html">2. Freestyle vs Pipeline</a></li><li class=""><a href="lab4-3-install-blue-ocean.html">3. Install Blue Ocean</a></li><li class=""><a href="lab4-4-explore-a-run-in-blue-ocean.html">4. Explore a run</a></li><li class=""><a href="lab4-5-blue-ocean-editor.html">5. Blue Ocean editor</a></li><li class=""><a href="lab4-6-branches-and-pull-requests.html">6. Branches and pull requests</a></li><li class=""><a href="lab4-7-pipeline-graph-view.html">7. Pipeline Graph View</a></li><li class=""><a href="lab4-8-checklist-and-help.html">8. Checklist and help</a></li></ol><div class="navlab">LAB 5 · Deploy with Docker</div><ol><li class=""><a href="lab5.html">Lab 5 home</a></li><li class=""><a href="lab5-1-jenkins-and-docker.html">1. Jenkins and Docker</a></li><li class=""><a href="lab5-2-the-web-app.html">2. The web app</a></li><li class=""><a href="lab5-3-build-and-parallel-tests.html">3. Build and parallel tests</a></li><li class=""><a href="lab5-4-docker-image.html">4. Docker image</a></li><li class=""><a href="lab5-5-deploy-to-staging.html">5. Deploy to staging</a></li><li class=""><a href="lab5-6-production.html">6. Production</a></li><li class=""><a href="lab5-7-challenges.html">7. Challenges</a></li><li class=""><a href="lab5-8-checklist-and-help.html">8. Checklist and help</a></li></ol><div class="navlab">LAB 6 · Distributed Builds with Agents</div><ol><li class=""><a href="lab6.html">Lab 6 home</a></li><li class=""><a href="lab6-quiz.html">Quiz (warm-up)</a></li><li class=""><a href="lab6-1-controller-and-executors.html">1. Controller and executors</a></li><li class=""><a href="lab6-2-linux-agent.html">2. Linux agent (Docker)</a></li><li class=""><a href="lab6-3-windows-agent.html">3. Windows agent</a></li><li class=""><a href="lab6-4-labels.html">4. Labels</a></li><li class=""><a href="lab6-5-build-once-run-everywhere.html">5. Build once, run everywhere</a></li><li class=""><a href="lab6-6-protect-the-controller.html">6. Protect the controller</a></li><li class=""><a href="lab6-7-docker-agent.html">7. Docker agent (project)</a></li><li class=""><a href="lab6-8-challenges.html">8. Challenges</a></li><li class=""><a href="lab6-9-checklist-and-help.html">9. Checklist and help</a></li></ol><div class="navlab">SESSION 7 · Deployment Strategies</div><ol><li class="active"><a href="session7-warmup.html" aria-current="page">Warm-up quiz</a></li></ol></nav>
+  <main>
+    <div class="crumb">Session 7 · Deployment Strategies</div>
+    <h1>Session 7 – Warm-Up Quiz: What You Already Know</h1>
+    
+<div class="qz">
+<style>
+.qz { --ok:#1E7A45; --okbg:#E3F3EA; --bad:#B42318; --badbg:#FBE6E4; --chip:#E7EDF1; }
+.qz .fc { display:grid; perspective:1800px; margin:20px 0; }
+.qz .face { grid-area:1/1; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; backface-visibility:hidden; -webkit-backface-visibility:hidden; transition:transform .55s ease; }
+.qz .back { transform:rotateY(180deg); background:#FAFCFD; }
+.qz .fc.flipped .front { transform:rotateY(-180deg); }
+.qz .fc.flipped .back { transform:rotateY(0deg); }
+.qz .fc:not(.flipped) .back, .qz .fc.flipped .front { pointer-events:none; }
+@media (prefers-reduced-motion: reduce) { .qz .face { transition:none; } }
+.qz .qh { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font:700 13px/1.4 inherit; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.qz .qh .tag { background:var(--chip); color:var(--slate); border-radius:20px; padding:2px 10px; }
+.qz .qq { font-size:17px; margin:0 0 12px; }
+.qz .back .qq { font-size:15px; color:var(--muted); border-left:3px solid var(--line); padding-left:10px; }
+.qz .verdict { font-weight:700; font-size:17px; padding:8px 12px; border-radius:8px; margin:6px 0 10px; }
+.qz .verdict.ok { background:var(--okbg); color:#14472A; }
+.qz .verdict.bad { background:var(--badbg); color:#7A1A12; }
+.qz .right { margin:0 0 8px; }
+.qz .why { margin:0; }
+.qz code { font-family:Consolas, "Courier New", monospace; }
+.qz .mcq { display:flex; flex-direction:column; gap:8px; }
+.qz .mcq label { display:flex; gap:10px; align-items:flex-start; border:1px solid #C7D3DA; border-radius:10px; padding:9px 12px; cursor:pointer; }
+.qz .mcq label .lt { font-weight:700; color:var(--muted); min-width:18px; }
+.qz .mcq label.ok { border-color:var(--ok); background:var(--okbg); }
+.qz .mcq label.bad { border-color:var(--bad); background:var(--badbg); }
+.qz .qcode { background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:14px 16px; font:14.5px/1.9 Consolas, "Courier New", monospace; overflow-x:auto; white-space:pre; }
+.qz .qcode .cm { color:#9FB0BC; }
+.qz .slot { display:inline-block; min-width:92px; padding:0 8px; margin:0 2px; border:2px dashed #8FA3B0; border-radius:7px; color:#FFE8A3; text-align:center; cursor:pointer; vertical-align:middle; line-height:1.6; }
+.qz .slot.filled { border-style:solid; border-color:#E9C27A; background:#33464F; }
+.qz .slot.ok { border-color:#4CC38A; background:#1D4A35; color:#D6F5E3; }
+.qz .slot.bad { border-color:#F2716A; background:#4A2423; color:#FFD9D6; }
+.qz .slot.over { background:#3E5560; }
+.qz .chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+.qz .chip { font:600 14.5px Consolas, "Courier New", monospace; background:var(--chip); border:1px solid #C7D3DA; border-radius:8px; padding:8px 12px; cursor:grab; user-select:none; }
+.qz .chip.sel { outline:3px solid var(--red); }
+.qz .chip.used { opacity:.35; cursor:default; }
+.qz .lines { background:var(--code-bg); border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:2px; }
+.qz .ln { display:block; width:100%; text-align:left; background:transparent; color:var(--code-ink); border:1px solid transparent; border-radius:6px; padding:3px 10px; font:14.5px/1.6 Consolas, "Courier New", monospace; white-space:pre; cursor:pointer; overflow-x:auto; }
+.qz .ln:hover { background:#33464F; }
+.qz .ln.ok { background:#1D4A35; border-color:#4CC38A; }
+.qz .ln.bad { background:#4A2423; border-color:#F2716A; }
+.qz table.nodes { border-collapse:collapse; width:100%; margin:4px 0 12px; font-size:15px; }
+.qz table.nodes th, .qz table.nodes td { border:1px solid var(--line); padding:5px 10px; text-align:left; }
+.qz table.nodes th { background:var(--light); }
+.qz .opts { display:flex; flex-wrap:wrap; gap:8px 18px; }
+.qz .opts label { display:flex; align-items:center; gap:6px; cursor:pointer; padding:4px 8px; border-radius:6px; }
+.qz .opts label.ok { background:var(--okbg); }
+.qz .opts label.bad { background:var(--badbg); }
+.qz .opts label.miss { outline:2px dashed var(--ok); }
+.qz .order { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+.qz .order li { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid #C7D3DA; border-radius:10px; padding:8px 10px; cursor:grab; }
+.qz .order li.ok { border-color:var(--ok); background:var(--okbg); }
+.qz .order li.bad { border-color:var(--bad); background:var(--badbg); }
+.qz .order li .num { font:700 14px Consolas, monospace; color:var(--muted); width:22px; }
+.qz .order li .txt { flex:1; }
+.qz .order li button { font:600 14px inherit; border:1px solid #C7D3DA; background:var(--light); border-radius:6px; width:34px; height:30px; cursor:pointer; }
+.qz .qbtns { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+.qz .qbtn { font:600 15px inherit; background:var(--slate); color:#fff; border:0; border-radius:8px; padding:9px 16px; cursor:pointer; }
+.qz .qbtn.alt { background:#fff; color:var(--slate); border:1px solid var(--slate); }
+.qz .hint { color:var(--muted); font-size:14px; }
+.qz .total { position:sticky; bottom:10px; background:var(--slate); color:#fff; border-radius:12px; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; z-index:5; }
+.qz .total b { font-size:20px; }
+@media (max-width:640px) { .qz .qcode, .qz .ln { font-size:13px; } }
+</style>
+
+<p><b>12 questions, about 7 minutes, 1 point each.</b> They review sessions 1 to 6: CI and CD, artifacts, Docker, the pipeline, agents. Answer alone. When you check, the card <b>flips</b>: the back repeats the question, gives the right answer and explains it. Your first answer counts. Note your score.</p>
+
+<div id="qz-cards"></div>
+
+<div class="total"><span>Your total: <b id="q-total">0</b> / 12 <span id="q-done"></span></span><span id="q-msg">Answer the cards to see your score.</span></div>
+</div>
+
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var NODES = '<table class="nodes"><tr><th>Node</th><th>Labels</th></tr>' +
+    '<tr><td>ci-lin-1</td><td>linux docker x64</td></tr><tr><td>ci-lin-2</td><td>linux arm64</td></tr>' +
+    '<tr><td>ci-win-1</td><td>windows docker x64</td></tr><tr><td>ci-mac-1</td><td>macos arm64 xcode</td></tr></table>';
+
+  /* One entry = one card. Question, answer and explanation live together. */
+  var Q = [
+    { type: 'mcq', tag: 'Quick check',
+      q: 'Every change that passes the pipeline goes to production <b>automatically</b>, with no human step. What is this called?',
+      o: ['Continuous integration', 'Continuous delivery', 'Continuous deployment', 'A release candidate'], a: 2,
+      why: '<b>Continuous deployment</b>: no human step before production. In <b>continuous delivery</b>, every change is <i>ready</i> to go, but a person (or a schedule) decides when.' },
+    { type: 'mcq', tag: 'Quick check',
+      q: 'Staging passed with the image <code>shop:1.4.2</code>. What should the pipeline deploy to production?',
+      o: ['A new build from the same commit', 'The image shop:1.4.2 from the registry', 'The image shop:latest', 'A zip of the source code'], a: 1,
+      why: '<b>Build once, deploy many</b>: production runs exactly the image that was tested in staging. Rebuilding could give a different result (other dependency versions).' },
+    { type: 'mcq', tag: 'Quick check',
+      q: 'Why is the tag <code>latest</code> a bad choice for production deployments?',
+      o: ['It always points to the oldest image', 'Images tagged latest download more slowly', 'Docker refuses to run an image tagged latest', 'It moves: you cannot tell which version runs, or go back to the previous one'], a: 3,
+      why: '<code>latest</code> is only a default name that moves with every push. With <code>shop:1.4.2</code> you know what runs, and rolling back means redeploying <code>shop:1.4.1</code>.' },
+    { type: 'mcq', tag: 'Quick check',
+      q: 'Which DORA metric measures how often a deployment causes a failure in production?',
+      o: ['Change failure rate', 'Deployment frequency', 'Lead time for changes', 'Number of unit tests'], a: 0,
+      why: '<b>Change failure rate</b> = failed deployments ÷ all deployments. The other DORA metrics: deployment frequency, lead time for changes, and the time to recover from a failed deployment.' },
+    { type: 'mcq', tag: 'Quick check',
+      q: 'Production is started with <code>docker run -d -p 8082:8080 calc:1.4.2</code>. What is <b>8082</b>?',
+      o: ['The port inside the container', 'The port on your PC, where users open the app', 'The port of Jenkins', 'The version of the image'], a: 1,
+      why: '<code>-p 8082:8080</code> means <b>PC port : container port</b>. Users open <code>http://localhost:8082</code>; Docker forwards it to port 8080 inside the container, where the app listens.' },
+    { type: 'mcq', tag: 'Quick check', code: true,
+      q: 'In a declarative pipeline, which directive pauses a stage until a person approves it?',
+      o: ['timeout', 'when', 'input', 'parallel'], a: 2,
+      why: '<code>input { message \'Deploy to production?\' }</code> waits for a click on <i>Proceed</i>. Put at stage level, it waits before the stage takes an agent.' },
+    { type: 'mcq', tag: 'Quick check',
+      q: 'A jar is built on the Linux agent and must be run on the Windows agent, <b>in the same build</b>. Which steps carry it?',
+      o: ['git push, then git pull', 'stash, then unstash', 'docker cp', 'Nothing: all agents share one workspace'], a: 1,
+      why: 'Each agent has its own workspace. <code>stash</code> saves the files on the controller for this run; <code>unstash</code> copies them into the workspace of the other agent.' },
+
+    { type: 'err', tag: 'Find the error',
+      q: 'The team says: "we build once and deploy the tested image". One line breaks this rule. Click it.',
+      lines: ["stage('Image') {", "  steps { sh 'docker build -t shop:${BUILD_NUMBER} .' }", '}', "stage('Production') {", "  steps { sh 'docker build -t shop:prod .' }", "  steps { sh 'docker run -d -p 8082:8080 shop:prod' }", '}'], a: 4,
+      why: 'Production <b>rebuilds</b> the image (<code>shop:prod</code>) instead of running the tested <code>shop:${BUILD_NUMBER}</code>. What runs in production was never tested.' },
+    { type: 'err', tag: 'Find the error',
+      q: 'The Windows stage fails with <i>Cannot run program "nohup"</i>. Click the wrong line.',
+      lines: ["stage('Test on Windows') {", "  agent { label 'windows' }", "  steps {", "    unstash 'app'", "    sh 'java -jar calc.jar'", "  }", '}'], a: 4,
+      why: '<code>sh</code> needs a Linux shell; a Windows agent runs <code>bat</code>. Fix: <code>bat \'java -jar calc.jar\'</code>. The agent decides which one works, not the controller.' },
+    { type: 'err', tag: 'Find the error',
+      q: 'The agent has the labels <code>linux docker</code>. The build waits in the queue forever. Click the wrong line.',
+      lines: ['pipeline {', "  agent { label 'Linux && docker' }", '  stages {', "    stage('Deploy') { steps { sh './deploy.sh' } }", '  }', '}'], a: 1,
+      why: 'Labels are case-sensitive: <code>Linux</code> matches no node, so the build waits (it does not fail). Fix: <code>label \'linux && docker\'</code>.' },
+
+    { type: 'dnd', tag: 'Drag and drop',
+      q: 'Complete the production stage: a person approves, the app runs on port 8082 with the <b>tested version</b> of the image, and the workspace is always cleaned. Drag each block into a gap (on a phone: tap a block, then a gap). All 4 right = 1 point.',
+      ans: ['input', '8082', 'VERSION', 'always'],
+      tokens: ['input', 'timeout', '8082', '8080', 'VERSION', 'latest', 'always', 'success'],
+      code: "stage('Production') {\n    <span class=\"slot\" data-i=\"0\">____</span> { message \"Deploy calc to production?\" }\n    steps {\n        sh \"docker rm -f calc-prod || true\"\n        sh \"docker run -d --name calc-prod -p <span class=\"slot\" data-i=\"1\">____</span>:8080 calc:${<span class=\"slot\" data-i=\"2\">____</span>}\"\n    }\n    post { <span class=\"slot\" data-i=\"3\">____</span> { cleanWs() } }\n}",
+      why: '<ol><li><code>input</code>: the approval before production (continuous delivery).</li><li><code>8082</code>: the port on your PC; <code>8080</code> is the port inside the container.</li><li><code>VERSION</code>: the exact image tested in staging; <code>latest</code> moves and cannot be rolled back.</li><li><code>always</code>: clean the workspace after success <b>and</b> failure.</li></ol>' },
+    { type: 'order', tag: 'Put in order',
+      q: 'From a push to production. Drag the steps (or use ↑ ↓) from first to last. All in the right place = 1 point.',
+      steps: ['A developer pushes to main', 'A webhook starts the Jenkins pipeline', 'Build and unit tests', 'Build the image shop:1.4.2 and push it to the registry', 'Deploy shop:1.4.2 to staging and run the smoke test', 'A person approves (input)', 'Deploy the same shop:1.4.2 to production and run the smoke test'],
+      why: 'CI first (push, trigger, build and tests), then the artifact is built <b>once</b> and stored, then promoted: staging, approval, production. Every deployment ends with a smoke test.' }
+  ];
+
+  var answered = 0, score = 0, N = Q.length;
+  function total() {
+    $('q-total').textContent = score;
+    $('q-done').textContent = '(' + answered + ' answered)';
+    $('q-msg').textContent = answered < N ? 'Answer every card.' : score === N ? 'Perfect: you are ready for today.' : score >= Math.ceil(N * 0.75) ? 'Good. Read the backs of the cards you missed.' : 'Read the backs of the cards, then ask your teacher.';
+  }
+
+  var box = $('qz-cards');
+  Q.forEach(function (item, k) {
+    var n = k + 1;
+    var card = el('div', 'fc'); card.id = 'qcard-' + n;
+    var front = el('div', 'face front'), back = el('div', 'face back');
+    var head = '<span>Question ' + n + ' / ' + N + '</span><span class="tag">' + item.tag + '</span>';
+    front.appendChild(el('div', 'qh', head));
+    back.appendChild(el('div', 'qh', '<span>Question ' + n + ' / ' + N + ' · Answer</span><span class="tag">' + item.tag + '</span>'));
+    var qtext = item.q || ('Which nodes can run <code>agent { label \'' + esc(item.expr) + '\' }</code>? Tick every node that matches.');
+    front.appendChild(el('p', 'qq', qtext));
+    back.appendChild(el('p', 'qq', qtext));   /* the back repeats ITS question */
+    var verdict = el('div', 'verdict'), right = el('p', 'right'), why = el('div', 'why', item.why);
+    back.appendChild(verdict); back.appendChild(right); back.appendChild(why);
+    var backBtns = el('div', 'qbtns'); var seeQ = el('button', 'qbtn alt', 'See the question again'); seeQ.type = 'button';
+    backBtns.appendChild(seeQ); back.appendChild(backBtns);
+    var body = el('div', 'body'); front.appendChild(body);
+    var btns = el('div', 'qbtns'); front.appendChild(btns);
+    var check = el('button', 'qbtn', 'Check'); check.type = 'button';
+    var hint = el('span', 'hint');
+    var done = false;
+
+    function flip(on) {
+      card.classList.toggle('flipped', on);
+      front.inert = on; back.inert = !on;
+      front.setAttribute('aria-hidden', on); back.setAttribute('aria-hidden', !on);
+    }
+    function finish(ok, rightHtml) {
+      if (done) return;
+      done = true; answered++; if (ok) score++;
+      verdict.className = 'verdict ' + (ok ? 'ok' : 'bad');
+      verdict.textContent = ok ? '✓ Correct' : '✗ Not quite';
+      right.innerHTML = '<b>Right answer:</b> ' + rightHtml;
+      if (check) { check.textContent = 'See the answer'; check.onclick = function () { flip(true); }; }
+      hint.textContent = '';
+      total(); flip(true);
+    }
+    seeQ.addEventListener('click', function () { flip(false); });
+
+    if (item.type === 'mcq') {
+      var wrap = el('div', 'mcq');
+      var idx = shuffle(item.o.map(function (_, i) { return i; }));
+      idx.forEach(function (oi, pos) {
+        var l = el('label'); var r = document.createElement('input'); r.type = 'radio'; r.name = 'mcq' + n; r.value = oi;
+        l.appendChild(r); l.appendChild(el('span', 'lt', 'ABCD'[pos]));
+        l.appendChild(el('span', '', item.code ? '<code>' + esc(item.o[oi]) + '</code>' : esc(item.o[oi])));
+        wrap.appendChild(l);
+      });
+      body.appendChild(wrap);
+      check.onclick = function () {
+        var c = wrap.querySelector('input:checked'); if (!c) { hint.textContent = 'Choose one answer first.'; return; }
+        Array.prototype.forEach.call(wrap.querySelectorAll('label'), function (l) {
+          var v = Number(l.querySelector('input').value); if (v === item.a) l.classList.add('ok'); else if (l.querySelector('input').checked) l.classList.add('bad');
+          l.querySelector('input').disabled = true;
+        });
+        finish(Number(c.value) === item.a, item.code ? '<code>' + esc(item.o[item.a]) + '</code>' : esc(item.o[item.a]));
+      };
+    }
+
+    if (item.type === 'err') {
+      var lines = el('div', 'lines');
+      item.lines.forEach(function (t, i) {
+        var b = el('button', 'ln'); b.type = 'button'; b.textContent = t;
+        b.addEventListener('click', function () {
+          if (done) { flip(true); return; }
+          lines.children[item.a].classList.add('ok'); if (i !== item.a) b.classList.add('bad');
+          finish(i === item.a, 'line ' + (item.a + 1) + ': <code>' + esc(item.lines[item.a].trim()) + '</code>');
+        });
+        lines.appendChild(b);
+      });
+      body.appendChild(lines);
+      check = null;
+      hint.textContent = 'Click a line: your first click counts.';
+    }
+
+    if (item.type === 'where') {
+      body.appendChild(el('div', '', NODES));
+      var opts = el('div', 'opts');
+      ['ci-lin-1', 'ci-lin-2', 'ci-win-1', 'ci-mac-1', 'no node'].forEach(function (nd) {
+        var l = el('label'); var i = document.createElement('input'); i.type = 'checkbox'; i.value = nd; l.appendChild(i); l.appendChild(document.createTextNode(nd)); opts.appendChild(l);
+      });
+      body.appendChild(opts);
+      check.onclick = function () {
+        var ok = true, any = false;
+        Array.prototype.forEach.call(opts.querySelectorAll('label'), function (l) {
+          var i = l.querySelector('input'), should = item.a.indexOf(i.value) >= 0; if (i.checked) any = true;
+          if (i.checked && should) l.classList.add('ok'); else if (i.checked) { l.classList.add('bad'); ok = false; } else if (should) { l.classList.add('miss'); ok = false; }
+        });
+        if (!any) { Array.prototype.forEach.call(opts.querySelectorAll('label'), function (l) { l.classList.remove('ok', 'bad', 'miss'); }); hint.textContent = 'Tick at least one box.'; return; }
+        Array.prototype.forEach.call(opts.querySelectorAll('input'), function (i) { i.disabled = true; });
+        finish(ok, item.a.join(', '));
+      };
+    }
+
+    if (item.type === 'dnd') {
+      var ans = item.ans;
+      var code = el('div', 'qcode', item.code);
+      body.appendChild(code);
+      var chips = el('div', 'chips'); body.appendChild(chips);
+      var tokens = item.tokens;
+      var slots = Array.prototype.slice.call(code.querySelectorAll('.slot')), selected = null;
+      function chipOf(t) { return Array.prototype.filter.call(chips.children, function (c) { return c.textContent === t; })[0]; }
+      function fill(s, c) { if (s.dataset.v) empty(s); s.dataset.v = c.textContent; s.textContent = c.textContent; s.classList.add('filled'); c.classList.add('used'); c.classList.remove('sel'); selected = null; }
+      function empty(s) { var c = chipOf(s.dataset.v); if (c) c.classList.remove('used'); delete s.dataset.v; s.textContent = '____'; s.classList.remove('filled'); }
+      shuffle(tokens.slice()).forEach(function (t) {
+        var c = el('span', 'chip'); c.textContent = t; c.draggable = true; c.setAttribute('role', 'button'); c.tabIndex = 0;
+        c.addEventListener('dragstart', function (e) { if (done || c.classList.contains('used')) { e.preventDefault(); return; } e.dataTransfer.setData('text/plain', t); });
+        c.addEventListener('click', function () { if (done || c.classList.contains('used')) return; if (selected) selected.classList.remove('sel'); selected = c; c.classList.add('sel'); });
+        c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
+        chips.appendChild(c);
+      });
+      slots.forEach(function (s) {
+        s.setAttribute('role', 'button'); s.tabIndex = 0;
+        s.addEventListener('dragover', function (e) { e.preventDefault(); s.classList.add('over'); });
+        s.addEventListener('dragleave', function () { s.classList.remove('over'); });
+        s.addEventListener('drop', function (e) { e.preventDefault(); s.classList.remove('over'); if (done) return; var c = chipOf(e.dataTransfer.getData('text/plain')); if (c && !c.classList.contains('used')) fill(s, c); });
+        s.addEventListener('click', function () { if (done) return; if (selected) fill(s, selected); else if (s.dataset.v) empty(s); });
+        s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.click(); } });
+      });
+      check.onclick = function () {
+        if (slots.some(function (s) { return !s.dataset.v; })) { hint.textContent = 'Fill all the gaps first.'; return; }
+        var n5 = 0; slots.forEach(function (s, i) { var ok = s.dataset.v === ans[i]; s.classList.add(ok ? 'ok' : 'bad'); if (ok) n5++; });
+        finish(n5 === ans.length, ans.map(function (a, i) { return (i + 1) + ' <code>' + esc(a) + '</code>'; }).join(' · ') + ' (you had ' + n5 + ' / ' + ans.length + ')');
+      };
+    }
+
+    if (item.type === 'order') {
+      var ol = el('ol', 'order'), dragged = null; body.appendChild(ol);
+      function renum() { Array.prototype.forEach.call(ol.children, function (li, i) { li.querySelector('.num').textContent = (i + 1) + '.'; }); }
+      var order = shuffle(item.steps.slice()); if (order.join() === item.steps.join()) order.reverse();
+      order.forEach(function (s) {
+        var li = el('li'); li.draggable = true;
+        li.appendChild(el('span', 'num')); var t = el('span', 'txt'); t.textContent = s; li.appendChild(t);
+        var up = el('button', '', '↑'), dn = el('button', '', '↓'); up.type = dn.type = 'button'; up.setAttribute('aria-label', 'Move up'); dn.setAttribute('aria-label', 'Move down');
+        up.addEventListener('click', function () { if (!done && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling); renum(); });
+        dn.addEventListener('click', function () { if (!done && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li); renum(); });
+        li.addEventListener('dragstart', function (e) { if (done) { e.preventDefault(); return; } dragged = li; });
+        li.addEventListener('dragover', function (e) { e.preventDefault(); if (!dragged || dragged === li) return; var r = li.getBoundingClientRect(); ol.insertBefore(dragged, (e.clientY - r.top) > r.height / 2 ? li.nextSibling : li); });
+        li.addEventListener('drop', function (e) { e.preventDefault(); renum(); });
+        li.addEventListener('dragend', function () { dragged = null; renum(); });
+        li.appendChild(up); li.appendChild(dn); ol.appendChild(li);
+      });
+      renum();
+      check.onclick = function () {
+        var n7 = 0; Array.prototype.forEach.call(ol.children, function (li, i) { var ok = li.querySelector('.txt').textContent === item.steps[i]; li.classList.add(ok ? 'ok' : 'bad'); if (ok) n7++; });
+        finish(n7 === item.steps.length, '<ol style="margin:4px 0 0 18px;padding:0">' + item.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>(you had ' + n7 + ' / 7 in the right place)');
+      };
+    }
+
+    if (check) btns.appendChild(check);
+    btns.appendChild(hint);
+    card.appendChild(front); card.appendChild(back); box.appendChild(card);
+    flip(false);
+  });
+  total();
+})();
+</script>
+
+    <div class="pager"><a class="prev" href="lab6-9-checklist-and-help.html">← Lab 6: Checklist and help</a><a class="next" href="index.html">Module home →</a></div>
+  </main>
+</div>
+<footer>CI/CD with Jenkins · Lab guides · Commands and versions checked against the official Jenkins documentation (October 2026).</footer>
+<script src="assets/videos.js?v=27"></script>
+<script src="assets/site.js?v=27"></script>
+</body>
+</html>
