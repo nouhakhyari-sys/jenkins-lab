@@ -18,14 +18,22 @@
     <h1>2. Recreate, then Blue-Green, by Hand</h1>
     <aside class="note">🎯 <b>Why this step?</b> You first deploy the "Friday" way and <b>see</b> the downtime. Then you deploy the blue-green way and see that users notice nothing. Same app, same new version: only the strategy changes.</aside>
 <div class="prose"><p>Open <b>two</b> windows side by side. <b>Window 1</b>: PowerShell, for the commands. <b>Window 2</b>: a loop that plays the users, one request every half second:</p></div>
-<div class="code"><div class="code-cap">Window 2: watch the users (PowerShell)</div><div class="code-box"><pre><code>while ($true) { curl.exe -s -m 2 http://localhost:8090/; Start-Sleep -Milliseconds 500 }</code></pre><button type="button" class="copy" aria-label="Copy: Window 2: watch the users (PowerShell)">Copy</button></div></div>
+<div class="code"><div class="code-cap">Window 2: watch the users (PowerShell)</div><div class="code-box"><pre><code>while ($true) {
+  try {
+    $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 http://localhost:8090/
+    $c = &quot;$($r.Headers[&#x27;X-Color&#x27;])&quot;
+    $fg = @{ blue = &#x27;Cyan&#x27;; green = &#x27;Green&#x27; }[$c]; if (-not $fg) { $fg = &#x27;Gray&#x27; }
+    Write-Host -ForegroundColor $fg &quot;$c  $($r.Content)&quot;
+  } catch { Write-Host -ForegroundColor Red &quot;ERROR (502: nothing answers)&quot; }
+  Start-Sleep -Milliseconds 500
+}</code></pre><button type="button" class="copy" aria-label="Copy: Window 2: watch the users (PowerShell)">Copy</button></div></div>
 <details><summary>macOS or Linux terminal</summary><div class="prose"><pre><code>while true; do curl -s -m 2 http://localhost:8090/; sleep 0.5; done</code></pre></div></details>
-<div class="prose"><p>Window 2 prints <i>Calculator 1.0.0 is running</i> again and again. Keep it running for the whole part.</p></div>
+<div class="prose"><p>Window 2 prints <span style="color:#2F6DB5"><b>blue  Calculator 1.0.0 is running</b></span> again and again, in blue: the color of the copy that answered (the router sends it in the header <code>X-Color</code>). Errors appear in <span style="color:#C8312C"><b>red</b></span>. Keep it running for the whole part (and for part 3).</p></div>
 <div class="prose"><h3>A. Recreate: stop, then start</h3><p>In window 1, replace blue by version 2.0.0, the Friday way:</p></div>
 <div class="code"><div class="code-cap">Window 1</div><div class="code-box"><pre><code>docker rm -f calc-blue
 docker run -d --name calc-blue --network calcnet -p 8091:8080 calc-web:2.0.0
 docker exec calc-router nginx -s reload</code></pre><button type="button" class="copy" aria-label="Copy: Window 1">Copy</button></div></div>
-<div class="prose"><p>Watch window 2 while the commands run: you see lines <i>502 Bad Gateway</i> (an HTML page), then <i>Calculator 2.0.0</i>. Take the screenshot <code>recreate.png</code>.</p><p>The third command, <code>nginx -s reload</code>, makes the router look up the name <code>calc-blue</code> again: the new container may have a new address.</p><p>Put blue back on 1.0.0 for the next step (the same way):</p></div>
+<div class="prose"><p>Watch window 2 while the commands run: you see <span style="color:#C8312C"><b>red</b></span> lines <i>ERROR (502: nothing answers)</i>, then blue lines with <i>Calculator 2.0.0</i>. Take the screenshot <code>recreate.png</code>.</p><p>The third command, <code>nginx -s reload</code>, makes the router look up the name <code>calc-blue</code> again: the new container may have a new address.</p><p>Put blue back on 1.0.0 for the next step (the same way):</p></div>
 <div class="code"><div class="code-cap">Window 1</div><div class="code-box"><pre><code>docker rm -f calc-blue
 docker run -d --name calc-blue --network calcnet -p 8091:8080 calc-web:1.0.0
 docker exec calc-router nginx -s reload</code></pre><button type="button" class="copy" aria-label="Copy: Window 1">Copy</button></div></div>
@@ -39,7 +47,7 @@ docker exec calc-router wget -qO- http://calc-green:8080/</code></pre><button ty
 <div class="prose"><ol start="3"><li><b>Switch</b>: make green the active route, and reload the router:</li></ol></div>
 <div class="code"><div class="code-cap">Window 1</div><div class="code-box"><pre><code>docker exec calc-router cp /etc/nginx/routes/green.conf /etc/nginx/conf.d/default.conf
 docker exec calc-router nginx -s reload</code></pre><button type="button" class="copy" aria-label="Copy: Window 1">Copy</button></div></div>
-<div class="prose"><p>Window 2 changes from 1.0.0 to <b>2.0.0</b>, with no error. Take the screenshot <code>bluegreen.png</code>.</p><ol start="4"><li><b>Rollback</b>: something is wrong with 2.0.0? Blue still runs 1.0.0. Switch back:</li></ol></div>
+<div class="prose"><p>Window 2 changes from <span style="color:#2F6DB5"><b>blue 1.0.0</b></span> to <span style="color:#2E9E5B"><b>green 2.0.0</b></span>, with no red line. Take the screenshot <code>bluegreen.png</code>.</p><ol start="4"><li><b>Rollback</b>: something is wrong with 2.0.0? Blue still runs 1.0.0. Switch back:</li></ol></div>
 <div class="code"><div class="code-cap">Window 1</div><div class="code-box"><pre><code>docker exec calc-router cp /etc/nginx/routes/blue.conf /etc/nginx/conf.d/default.conf
 docker exec calc-router nginx -s reload</code></pre><button type="button" class="copy" aria-label="Copy: Window 1">Copy</button></div></div>
 <details><summary>Show the explanation</summary><div class="prose"><ul><li><b>Recreate</b>: between <code>docker rm</code> and the start of the new Java app, nothing answers behind the router: <i>502 Bad Gateway</i>. That is downtime.</li><li><b>Blue-green</b>: green was running and tested <b>before</b> the switch. The switch only changes a route; <code>nginx -s reload</code> lets the requests in progress finish and sends the new ones to green. No error.</li><li><b>Rollback</b>: blue never stopped, so going back is the same two commands: about one second.</li></ul></div></details>
