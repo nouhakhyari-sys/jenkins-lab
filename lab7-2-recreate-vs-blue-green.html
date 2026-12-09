@@ -17,7 +17,7 @@
     <div class="crumb">Lab 7 + 8 · From Docker to Kubernetes</div>
     <h1>2. Recreate, then Blue-Green, by Hand</h1>
     <aside class="note">🎯 <b>Why this step?</b> You first deploy the "Friday" way and <b>see</b> the downtime. Then you deploy the blue-green way and see that users notice nothing. Same app, same new version: only the strategy changes.</aside>
-<div class="prose"><p>Open <b>two</b> windows side by side. <b>Window 1</b>: PowerShell, for the commands. <b>Window 2</b>: a loop that plays the users, one request every half second:</p></div>
+<div class="prose"><p>Open <b>two</b> windows side by side. <b>Window 1</b>: PowerShell, for the commands. <b>Window 2</b>: a loop that plays the users, one request every second:</p></div>
 <div class="code"><div class="code-cap">Window 2: watch the users (PowerShell)</div><div class="code-box"><pre><code>while ($true) {
   try {
     $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 http://localhost:8090/
@@ -25,7 +25,7 @@
     $fg = @{ blue = &#x27;Cyan&#x27;; green = &#x27;Green&#x27; }[$c]; if (-not $fg) { $fg = &#x27;Gray&#x27; }
     Write-Host -ForegroundColor $fg &quot;$c  $($r.Content)&quot;
   } catch { Write-Host -ForegroundColor Red &quot;ERROR (502: nothing answers)&quot; }
-  Start-Sleep -Milliseconds 500
+  Start-Sleep -Seconds 1
 }</code></pre><button type="button" class="copy" aria-label="Copy: Window 2: watch the users (PowerShell)">Copy</button></div></div>
 <details><summary>macOS or Linux terminal</summary><div class="prose"><pre><code>while true; do curl -s -m 2 http://localhost:8090/; sleep 0.5; done</code></pre></div></details>
 <div class="prose"><p>Window 2 prints <span style="color:#2F6DB5"><b>blue  Calculator 1.0.0 is running</b></span> again and again, in blue: the color of the copy that answered (the router sends it in the header <code>X-Color</code>). Errors appear in <span style="color:#C8312C"><b>red</b></span>. Keep it running for the whole part (and for part 3).</p></div>
