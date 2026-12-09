@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Kubernetes: Deploy the Calculator · Jenkins Labs</title>
+<link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Jenkins Labs <span class="sub">CI/CD with Jenkins</span></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="sidenav">Pages</button>
+</header>
+<div class="layout">
+  <nav id="sidenav" aria-label="Lab pages"><a class="navhome" href="index.html">Module home</a><a class="navhome" href="handin.html">📥 How to hand in your work</a><div class="navlab">LAB 1 · Installing Jenkins</div><ol><li class=""><a href="lab1.html">Lab 1 home</a></li><li class=""><a href="1-before-you-start.html">1. Before you start</a></li><li class=""><a href="2-installation-channels.html">2. Installation channels</a></li><li class="sub"><a href="2-1-standalone-war.html">2.1 Standalone WAR</a></li><li class="sub"><a href="2-2-linux-packages.html">2.2 Linux packages</a></li><li class="sub"><a href="2-3-servlet-container.html">2.3 Servlet container</a></li><li class="sub"><a href="2-4-docker.html">2.4 Docker (lab path)</a></li><li class="sub"><a href="2-5-kubernetes.html">2.5 Kubernetes (Helm)</a></li><li class=""><a href="3-setup-wizard.html">3. Setup wizard</a></li><li class=""><a href="4-dashboard.html">4. Tour of the dashboard</a></li><li class=""><a href="5-checklist-and-help.html">5. Checklist and help</a></li></ol><div class="navlab">LAB 2 · Your First Pipeline</div><ol><li class=""><a href="lab2.html">Lab 2 home</a></li><li class=""><a href="lab2-0-stage-view-plugin.html">0. Stage View plugin</a></li><li class=""><a href="lab2-1-hello-world.html">1. Hello World</a></li><li class=""><a href="lab2-2-understanding-the-code.html">2. Understanding the code</a></li><li class=""><a href="lab2-3-shell-commands.html">3. Shell commands</a></li><li class=""><a href="lab2-4-explore-the-buttons.html">4. Explore the buttons</a></li><li class=""><a href="lab2-5-your-turn.html">5. Your turn</a></li><li class=""><a href="lab2-6-checklist-and-help.html">6. Checklist and help</a></li><li class=""><a href="lab2-7-bonus-pipeline-from-git.html">7. Bonus: pipeline from Git</a></li></ol><div class="navlab">LAB 3 · Build a Java Project</div><ol><li class=""><a href="lab3.html">Lab 3 home</a></li><li class=""><a href="lab3-1-java-project.html">1. The Java project</a></li><li class=""><a href="lab3-2-jenkinsfile-line-by-line.html">2. Jenkinsfile line by line</a></li><li class=""><a href="lab3-3-run-from-github.html">3. Run it from GitHub</a></li><li class=""><a href="lab3-4-plugins-at-work.html">4. Plugins at work</a></li><li class=""><a href="lab3-5-break-the-tests.html">5. Break the tests</a></li><li class=""><a href="lab3-6-your-own-pipeline.html">6. Your own pipeline</a></li><li class=""><a href="lab3-7-install-ansicolor.html">7. Install AnsiColor</a></li><li class=""><a href="lab3-8-email-notifications.html">8. Email notifications</a></li><li class=""><a href="lab3-9-checklist-and-help.html">9. Checklist and help</a></li></ol><div class="navlab">LAB 4 · Freestyle Projects and Blue Ocean</div><ol><li class=""><a href="lab4.html">Lab 4 home</a></li><li class=""><a href="lab4-1-freestyle-job.html">1. Freestyle job</a></li><li class=""><a href="lab4-2-freestyle-vs-pipeline.html">2. Freestyle vs Pipeline</a></li><li class=""><a href="lab4-3-install-blue-ocean.html">3. Install Blue Ocean</a></li><li class=""><a href="lab4-4-explore-a-run-in-blue-ocean.html">4. Explore a run</a></li><li class=""><a href="lab4-5-blue-ocean-editor.html">5. Blue Ocean editor</a></li><li class=""><a href="lab4-6-branches-and-pull-requests.html">6. Branches and pull requests</a></li><li class=""><a href="lab4-7-pipeline-graph-view.html">7. Pipeline Graph View</a></li><li class=""><a href="lab4-8-checklist-and-help.html">8. Checklist and help</a></li></ol><div class="navlab">LAB 5 · Deploy with Docker</div><ol><li class=""><a href="lab5.html">Lab 5 home</a></li><li class=""><a href="lab5-1-jenkins-and-docker.html">1. Jenkins and Docker</a></li><li class=""><a href="lab5-2-the-web-app.html">2. The web app</a></li><li class=""><a href="lab5-3-build-and-parallel-tests.html">3. Build and parallel tests</a></li><li class=""><a href="lab5-4-docker-image.html">4. Docker image</a></li><li class=""><a href="lab5-5-deploy-to-staging.html">5. Deploy to staging</a></li><li class=""><a href="lab5-6-production.html">6. Production</a></li><li class=""><a href="lab5-7-challenges.html">7. Challenges</a></li><li class=""><a href="lab5-8-checklist-and-help.html">8. Checklist and help</a></li></ol><div class="navlab">LAB 6 · Distributed Builds with Agents</div><ol><li class=""><a href="lab6.html">Lab 6 home</a></li><li class=""><a href="lab6-quiz.html">Quiz (warm-up)</a></li><li class=""><a href="lab6-1-controller-and-executors.html">1. Controller and executors</a></li><li class=""><a href="lab6-2-linux-agent.html">2. Linux agent (Docker)</a></li><li class=""><a href="lab6-3-windows-agent.html">3. Windows agent</a></li><li class=""><a href="lab6-4-labels.html">4. Labels</a></li><li class=""><a href="lab6-5-build-once-run-everywhere.html">5. Build once, run everywhere</a></li><li class=""><a href="lab6-6-protect-the-controller.html">6. Protect the controller</a></li><li class=""><a href="lab6-7-docker-agent.html">7. Docker agent (project)</a></li><li class=""><a href="lab6-8-challenges.html">8. Challenges</a></li><li class=""><a href="lab6-9-checklist-and-help.html">9. Checklist and help</a></li></ol><div class="navlab">SESSION 7 · Deployment Strategies</div><ol><li class=""><a href="session7-warmup.html">Warm-up quiz</a></li></ol><div class="navlab">SESSION 8 · Kubernetes</div><ol><li class=""><a href="session8-warmup.html">Warm-up quiz</a></li></ol><div class="navlab">LAB 7 + 8 · From Docker to Kubernetes</div><ol><li class=""><a href="lab7.html">Lab 7 + 8 home</a></li><li class=""><a href="lab7-1-versions-and-router.html">1. Versions and router</a></li><li class=""><a href="lab7-2-recreate-vs-blue-green.html">2. Recreate vs blue-green</a></li><li class=""><a href="lab7-3-blue-green-pipeline.html">3. Blue-green pipeline</a></li><li class="active"><a href="lab8-1-kubernetes-deploy.html" aria-current="page">4. Kubernetes: deploy</a></li><li class=""><a href="lab8-2-rolling-update-and-undo.html">5. Rolling update and undo</a></li><li class=""><a href="lab8-3-kubernetes-from-jenkins.html">6. Kubernetes from Jenkins</a></li><li class=""><a href="lab7-7-challenges-and-bonus.html">7. Challenges and bonus</a></li><li class=""><a href="lab7-bonus-a-rollback-job.html">Bonus A: rollback job</a></li><li class=""><a href="lab7-bonus-b-broken-release.html">Bonus B: broken release</a></li><li class=""><a href="lab7-bonus-c-canary.html">Bonus C: canary</a></li><li class=""><a href="lab7-8-checklist-and-help.html">8. Checklist and help</a></li></ol></nav>
+  <main>
+    <div class="crumb">Lab 7 + 8 · From Docker to Kubernetes</div>
+    <h1>4. Kubernetes: Deploy the Calculator</h1>
+    <aside class="note">🎯 <b>Why this step?</b> In parts 1 to 3 you started containers and changed the router yourself. Now you only <b>describe</b> what you want, "3 copies of calc-web:1.0.0, reachable on port 30080", and Kubernetes makes it true and keeps it true.</aside>
+<aside class="note">📖 <b>New words for this part</b> (if we did not see them in class yet)<ul><li><b>Service</b>: a fixed address in front of the pods. It sends each request to one of the ready pods. It plays the role of the router of parts 1 to 3.</li><li><b>NodePort</b>: a kind of Service that opens a port on your PC (here <code>30080</code>), so you can use the browser.</li><li><b>selector</b>: the filter that finds pods by their label (<code>app: calc</code>). The Deployment uses it to count its pods; the Service uses it to find where to send users.</li></ul></aside>
+<div class="prose"><h3>A. The cluster is ready</h3></div>
+<div class="code"><div class="code-cap">PowerShell</div><div class="code-box"><pre><code>kubectl get nodes</code></pre><button type="button" class="copy" aria-label="Copy: PowerShell">Copy</button></div></div>
+<div class="prose"><p>Expected: <code>docker-desktop   Ready   control-plane</code>. One node: Docker Desktop runs the control plane and the worker on your PC. Not <code>Ready</code> yet? Go back to part 1, step 0, and wait for the green status.</p><h3>B. The manifest</h3><p>Create the folder (<code>mkdir C:\lab8</code>), then the file <code>C:\lab8\calc.yaml</code> with this content (spaces, never tabs). It holds two objects separated by <code>---</code>: a <b>Deployment</b> and a <b>Service</b>.</p></div>
+<div class="code"><div class="code-cap">C:\lab8\calc.yaml</div><div class="code-box"><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calc
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: calc
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: calc
+    spec:
+      containers:
+      - name: calc
+        image: calc-web:1.0.0
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /add/2/3
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: calc
+spec:
+  type: NodePort
+  selector:
+    app: calc
+  ports:
+  - port: 8080
+    targetPort: 8080
+    nodePort: 30080</code></pre><button type="button" class="copy" aria-label="Copy: C:\lab8\calc.yaml">Copy</button></div></div>
+<details><summary>Read it before you apply it</summary><div class="prose"><ul><li><code>replicas: 3</code>: always 3 pods. <code>image: calc-web:1.0.0</code>: the image you built in part 1, already on your PC.</li><li><code>strategy</code>: for updates, at most 1 extra pod (<code>maxSurge</code>) and never fewer than 3 ready pods (<code>maxUnavailable: 0</code>).</li><li><code>readinessProbe</code>: Kubernetes calls <code>/add/2/3</code> every 3 seconds; a pod gets users only when it answers.</li><li>The <b>Service</b> sends the requests of <code>http://localhost:30080</code> to the ready pods with the label <code>app: calc</code>.</li></ul></div></details>
+<aside class="note">🔮 <b>Predict first.</b> Write your answer down <b>before</b> you run, then compare.<ol><li>After <code>kubectl apply</code>, how many pods will you see, and what will their names look like?</li></ol></aside>
+<div class="prose"><h3>C. Apply it</h3></div>
+<div class="code"><div class="code-cap">PowerShell</div><div class="code-box"><pre><code>cd C:\lab8
+kubectl apply -f calc.yaml
+kubectl get deployment,replicaset,pods,service</code></pre><button type="button" class="copy" aria-label="Copy: PowerShell">Copy</button></div></div>
+<div class="prose"><p>Wait until the 3 pods show <code>1/1   Running</code> (run <code>kubectl get pods</code> again). Open <code>http://localhost:30080</code>: <i>Calculator 1.0.0 is running</i>.</p><h3>D. Self-healing</h3><p>In <b>window 2</b>, start the users' loop on the Kubernetes address (stop the loop of part 2 first with Ctrl + C):</p></div>
+<div class="code"><div class="code-cap">Window 2: watch the users (PowerShell)</div><div class="code-box"><pre><code>while ($true) { curl.exe -s -m 2 http://localhost:30080/; Start-Sleep -Milliseconds 500 }</code></pre><button type="button" class="copy" aria-label="Copy: Window 2: watch the users (PowerShell)">Copy</button></div></div>
+<details><summary>macOS or Linux terminal</summary><div class="prose"><pre><code>while true; do curl -s -m 2 http://localhost:30080/; sleep 0.5; done</code></pre></div></details>
+<div class="prose"><p>In <b>window 1</b>, delete one pod, and look at the list again:</p></div>
+<div class="code"><div class="code-cap">Window 1</div><div class="code-box"><pre><code>kubectl get pods
+kubectl delete pod calc-xxxxxxxxx-xxxxx     # copy one name from the list
+kubectl get pods</code></pre><button type="button" class="copy" aria-label="Copy: Window 1">Copy</button></div></div>
+<div class="prose"><p>Take the screenshot <code>k8s-pods.png</code>: the two lists, before and after.</p><h3>E. Scale, then give the file back</h3></div>
+<div class="code"><div class="code-cap">Window 1</div><div class="code-box"><pre><code>kubectl scale deployment calc --replicas=5
+kubectl get pods
+kubectl apply -f calc.yaml
+kubectl get pods</code></pre><button type="button" class="copy" aria-label="Copy: Window 1">Copy</button></div></div>
+<details><summary>Show the explanation</summary><div class="prose"><ul><li>The deleted pod is replaced in a few seconds by a pod with a <b>new name</b>: the ReplicaSet sees 2 pods, the desired state says 3. The loop shows no error, or one: the Service already sends the users to the other pods.</li><li>After <code>scale</code>: 5 pods. After <code>apply</code>: 3 again, because the file says <code>replicas: 3</code>. The file is the desired state.</li></ul></div></details>
+<details><summary>A pod shows ErrImagePull or ImagePullBackOff</summary><div class="prose"><p>The cluster does not see your local image. <code>docker images calc-web</code> must list <code>1.0.0</code> (part 1). Check Docker Desktop › Settings › Kubernetes: the cluster must be <b>kubeadm</b>. Then <code>kubectl delete -f calc.yaml</code> and <code>kubectl apply -f calc.yaml</code> again.</p></div></details>
+<details><summary>localhost:30080 does not answer</summary><div class="prose"><p><code>kubectl get service calc</code> must show <code>8080:30080/TCP</code>, and <code>kubectl get endpoints calc</code> must list 3 addresses. No addresses: the pods are not ready yet (<code>kubectl get pods</code>), or the labels do not match the selector (check the YAML).</p></div></details>
+<aside class="note">✅ <b>Checkpoint 4</b>: answer in <code>C:\lab8\report.txt</code>, in your own words (one or two lines each).<ol><li>You deleted one pod. How many pods were there 10 seconds later? What changed in the new one, and which object created it?</li><li>You scaled to 5, then ran <code>kubectl apply -f calc.yaml</code> again. How many pods then, and why?</li><li>The Service names no pod in its YAML. How does it find the pods that receive the users?</li></ol></aside>
+<details><summary>See the answer</summary><div class="prose"><ol><li>3 again. The new pod has a <b>new name</b> (and a new IP address). The <b>ReplicaSet</b> of the Deployment saw 2 pods instead of 3 and created one: the desired state is 3.</li><li>3. <code>kubectl scale</code> changed the cluster, not the file. <code>apply</code> sends the file again, and the file says <code>replicas: 3</code>: Kubernetes removes 2 pods. The file is the truth: change <code>replicas</code> in the YAML (and in Git) to scale for good.</li><li>With its <b>selector</b> <code>app: calc</code>: it sends traffic to every <b>ready</b> pod that has this label, whatever its name. New pods get the label from the template, so the Service finds them at once.</li></ol></div></details>
+    <div class="pager"><a class="prev" href="lab7-3-blue-green-pipeline.html">← 3. Blue-green pipeline</a><a class="next" href="lab8-2-rolling-update-and-undo.html">5. Rolling update and undo →</a></div>
+  </main>
+</div>
+<footer>CI/CD with Jenkins · Lab guides · Commands and versions checked against the official Jenkins documentation (October 2026).</footer>
+<script src="assets/videos.js?v=7"></script>
+<script src="assets/site.js?v=7"></script>
+</body>
+</html>
