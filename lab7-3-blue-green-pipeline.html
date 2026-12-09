@@ -22,7 +22,7 @@
 <div class="prose"><ul><li><b>windows-agent</b>: open <b>Manage Jenkins › Nodes › windows-agent</b>, copy the command shown there (<code>java -jar agent.jar …</code>), and run it in a <b>new</b> Command Prompt, in your agent folder of Lab 6. Keep that window open.</li></ul><p>Wait about 10 seconds and refresh the Nodes page.</p></div>
 <div class="prose"><p>Blue is live with <b>1.0.0</b> (you switched back at the end of part 2). Create a <b>Pipeline</b> job named <code>bg-deploy</code>. Copy the script below and fill the <b>5 blanks</b> <code>____</code>:</p></div>
 <div class="code"><div class="code-cap">bg-deploy (to complete)</div><div class="code-box"><pre><code>// The same pipeline works on a Linux agent (sh) and on a Windows agent (bat)
-def run(String cmd) {
+def runCmd(String cmd) {
     if (isUnix()) { sh cmd } else { bat cmd }
 }
 def runIgnore(String cmd) {     // run, and ignore an error
@@ -57,7 +57,7 @@ pipeline {
                 script {
                     def port = (params.TARGET == &#x27;blue&#x27;) ? &#x27;8091&#x27; : &#x27;8092&#x27;
                     runIgnore(&quot;docker rm -f calc-${params.TARGET}&quot;)
-                    run(&quot;docker run -d --name calc-${params.TARGET} --network ____ -p ${port}:8080 calc-web:${params.____}&quot;)
+                    runCmd(&quot;docker run -d --name calc-${params.TARGET} --network ____ -p ${port}:8080 calc-web:${params.____}&quot;)
                 }
                 sleep time: 5, unit: &#x27;SECONDS&#x27;
             }
@@ -85,15 +85,15 @@ pipeline {
             }
             steps {
                 script {
-                    run(&quot;docker exec calc-router cp /etc/nginx/routes/${params.TARGET}.conf /etc/nginx/conf.d/____.conf&quot;)
-                    run(&#x27;docker exec calc-router nginx -s reload&#x27;)
+                    runCmd(&quot;docker exec calc-router cp /etc/nginx/routes/${params.TARGET}.conf /etc/nginx/conf.d/____.conf&quot;)
+                    runCmd(&#x27;docker exec calc-router nginx -s reload&#x27;)
                 }
                 echo &quot;Users are now on ${params.TARGET}: http://localhost:8090&quot;
             }
         }
     }
 }</code></pre><button type="button" class="copy" aria-label="Copy: bg-deploy (to complete)">Copy</button></div></div>
-<div class="prose"><p><b>Read it before you run it:</b></p><ul><li><b>The three helpers at the top</b> (<code>run</code>, <code>runIgnore</code>, <code>output</code>) use <code>sh</code> on a Linux agent and <code>bat</code> on Windows (<code>isUnix()</code>). The same job works on <code>docker-agent</code> and on <code>windows-agent</code>.</li><li><code>agent { label 'docker || windows' }</code>: any agent that can run Docker.</li><li><b>Check the live color</b>: reads the active route in the router and stops if TARGET is live.</li><li><b>Smoke test</b>: calls the idle color <b>from the router</b>, by its name. <code>try / catch</code>: if the app does not answer at all, the test fails with a clear message.</li><li><b>Switch traffic</b>: the <code>input</code> waits for your click, then changes the route.</li></ul><p>Then: <b>Build with Parameters</b>, <code>TARGET = green</code>, <code>VERSION = 2.0.0</code>. Start the users' loop of part 2 in another window.</p></div>
+<div class="prose"><p><b>Read it before you run it:</b></p><ul><li><b>The three helpers at the top</b> (<code>runCmd</code>, <code>runIgnore</code>, <code>output</code>) use <code>sh</code> on a Linux agent and <code>bat</code> on Windows (<code>isUnix()</code>). The same job works on <code>docker-agent</code> and on <code>windows-agent</code>.</li><li><code>agent { label 'docker || windows' }</code>: any agent that can run Docker.</li><li><b>Check the live color</b>: reads the active route in the router and stops if TARGET is live.</li><li><b>Smoke test</b>: calls the idle color <b>from the router</b>, by its name. <code>try / catch</code>: if the app does not answer at all, the test fails with a clear message.</li><li><b>Switch traffic</b>: the <code>input</code> waits for your click, then changes the route.</li></ul><p>Then: <b>Build with Parameters</b>, <code>TARGET = green</code>, <code>VERSION = 2.0.0</code>. Start the users' loop of part 2 in another window.</p></div>
 <aside class="note">🔮 <b>Predict first.</b> Write your answer down <b>before</b> you run, then compare.<ol><li>When the build stops on the question <i>Send all users to green?</i>, which version do the users see?</li><li>You then run the job again with <code>TARGET = green</code>. What happens?</li></ol></aside>
 <div class="prose"><ol><li>When the build asks <i>Send all users to green?</i>, look at the loop: still 1.0.0. Click <b>Switch</b>: the loop shows 2.0.0, with no error.</li><li>Run the job again with <code>TARGET = green</code> and read the console.</li><li>Take the screenshot <code>bg-deploy.png</code>: the stage view with the 4 green stages.</li></ol></div>
 <details><summary>Show the solution of the blanks</summary><div class="prose"><ul><li><code>if (live == params.TARGET)</code></li><li><code>--network calcnet</code> and <code>calc-web:${params.VERSION}</code></li><li><code>if (answer != '5')</code></li><li><code>/etc/nginx/conf.d/default.conf</code>: the file Nginx reads.</li></ul></div></details>

@@ -22,7 +22,7 @@
 <div class="prose"><h3>A. A credential for the cluster</h3><p><code>kubectl</code> finds the cluster with a <b>kubeconfig</b> file: <code>C:\Users\&lt;you&gt;\.kube\config</code> (Docker Desktop wrote it). Give it to Jenkins as a secret:</p><ol><li><b>Manage Jenkins › Credentials › System › Global credentials › Add Credentials</b>.</li><li><b>Kind</b>: <i>Secret file</i>. <b>File</b>: choose <code>C:\Users\&lt;you&gt;\.kube\config</code> (in the file window, type <code>%USERPROFILE%\.kube</code> in the address bar).</li><li><b>ID</b>: <code>kubeconfig</code>. <b>Create</b>.</li></ol></div>
 <aside class="note" style="background:#FDECEA;border-color:#C8312C;border-left:5px solid #C8312C;color:#8A1F1B">⚠️ This file gives <b>full admin rights</b> on your cluster. It is fine for a lab on your PC. Never put it in Git. In a company, Jenkins gets a limited account (RBAC, lecture; challenge 7).</aside>
 <div class="prose"><h3>B. The pipeline</h3><p>Create a <b>Pipeline</b> job named <code>k8s-deploy</code>. Copy the script and fill the <b>3 blanks</b> <code>____</code>:</p></div>
-<div class="code"><div class="code-cap">k8s-deploy (to complete)</div><div class="code-box"><pre><code>def run(String cmd) {
+<div class="code"><div class="code-cap">k8s-deploy (to complete)</div><div class="code-box"><pre><code>def runCmd(String cmd) {
     if (isUnix()) { sh cmd } else { bat cmd }
 }
 
@@ -35,16 +35,20 @@ pipeline {
         stage(&#x27;Deploy to Kubernetes&#x27;) {
             steps {
                 withCredentials([file(credentialsId: &#x27;kubeconfig&#x27;, variable: &#x27;KUBECONFIG&#x27;)]) {
-                    run(&quot;kubectl set image deployment/calc calc=calc-web:${params.VERSION}&quot;)
-                    run(&#x27;kubectl rollout ____ deployment/calc --timeout=60s&#x27;)
+                    script {
+                        runCmd(&quot;kubectl set image deployment/calc calc=calc-web:${params.VERSION}&quot;)
+                        runCmd(&#x27;kubectl rollout ____ deployment/calc --timeout=60s&#x27;)
+                    }
                 }
             }
         }
         stage(&#x27;Show the pods&#x27;) {
             steps {
                 withCredentials([file(credentialsId: &#x27;kubeconfig&#x27;, variable: &#x27;KUBECONFIG&#x27;)]) {
-                    run(&#x27;kubectl get deployment calc&#x27;)
-                    run(&#x27;kubectl get pods&#x27;)
+                    script {
+                        runCmd(&#x27;kubectl get deployment calc&#x27;)
+                        runCmd(&#x27;kubectl get pods&#x27;)
+                    }
                 }
             }
         }
@@ -52,8 +56,10 @@ pipeline {
     post {
         ____ {
             withCredentials([file(credentialsId: &#x27;kubeconfig&#x27;, variable: &#x27;KUBECONFIG&#x27;)]) {
-                run(&#x27;kubectl rollout ____ deployment/calc&#x27;)
-                run(&#x27;kubectl rollout status deployment/calc --timeout=60s&#x27;)
+                script {
+                    runCmd(&#x27;kubectl rollout ____ deployment/calc&#x27;)
+                    runCmd(&#x27;kubectl rollout status deployment/calc --timeout=60s&#x27;)
+                }
             }
             echo &#x27;Rolled back: users stay on the previous version.&#x27;
         }
@@ -62,7 +68,7 @@ pipeline {
         }
     }
 }</code></pre><button type="button" class="copy" aria-label="Copy: k8s-deploy (to complete)">Copy</button></div></div>
-<div class="prose"><ul><li><code>agent { label 'windows' }</code>: the Windows agent runs on your PC, where <code>kubectl</code> came with Docker Desktop. (The <code>docker-agent</code> container has no <code>kubectl</code>.)</li><li><code>withCredentials</code> puts the secret file in a temporary place and sets <code>KUBECONFIG</code>, the variable <code>kubectl</code> reads. It is removed after the block.</li><li><code>post { … }</code> runs after the stages: <code>undo</code> only if something failed.</li></ul></div>
+<div class="prose"><ul><li><code>agent { label 'windows' }</code>: the Windows agent runs on your PC, where <code>kubectl</code> came with Docker Desktop. (The <code>docker-agent</code> container has no <code>kubectl</code>.)</li><li><code>withCredentials</code> puts the secret file in a temporary place and sets <code>KUBECONFIG</code>, the variable <code>kubectl</code> reads. It is removed after the block.</li><li><code>post { … }</code> runs after the stages: <code>undo</code> only if something failed.</li><li><code>runCmd</code> (top) uses <code>sh</code> on Linux and <code>bat</code> on Windows. It is called inside <code>script { }</code>, because it is our own function, not a Jenkins step.</li></ul></div>
 <details><summary>Show the solution of the blanks</summary><div class="prose"><ul><li><code>kubectl rollout status</code>: wait until the new pods are ready, fail after 60 s.</li><li><code>failure</code>: only when the build failed.</li><li><code>kubectl rollout undo</code>: back to the previous ReplicaSet.</li></ul></div></details>
 <div class="prose"><h3>C. Run it twice</h3><p>Keep the users' loop running (window 2).</p><ol><li><b>Build with Parameters</b>: <code>VERSION = 1.0.0</code>. The pipeline is green; the loop moves from 2.0.0 to 1.0.0 with no error.</li></ol></div>
 <aside class="note">🔮 <b>Predict first.</b> Write your answer down <b>before</b> you run, then compare.<ol><li>You run it with <code>VERSION = 3.0.0</code>. Which stage turns red? What does the loop show during the build, and at the end?</li></ol></aside>
