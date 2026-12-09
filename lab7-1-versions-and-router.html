@@ -23,6 +23,19 @@
 <details><summary>Kubernetes stays &quot;Starting&quot; for more than 10 minutes</summary><div class="prose"><p>Docker Desktop › Troubleshoot (bug icon) › <b>Restart</b>. Still stuck: Settings › Kubernetes › <b>Reset Kubernetes Cluster</b>. Little memory (less than 8 GB)? Close other programs; in part 4 you will use <code>replicas: 2</code>.</p></div></details>
 <div class="prose"><h3>A. Two versions of the calculator</h3><p>Your Lab 5 images are called <code>calc-web:1.0.N</code>. To keep the lab simple, you make two clean versions from your newest one: <code>1.0.0</code> and <code>2.0.0</code>. They contain the same code; only the version number on the home page changes. That is enough to see which version answers.</p><ol><li>List your Lab 5 images:</li></ol></div>
 <div class="code"><div class="code-cap">PowerShell</div><div class="code-box"><pre><code>docker images calc-web</code></pre><button type="button" class="copy" aria-label="Copy: PowerShell">Copy</button></div></div>
+<details><summary>docker images calc-web shows nothing? (Lab 5 not done)</summary><div class="prose"><p>Build the calculator image yourself, from its source code. Docker compiles it: you need no Java and no Jenkins.</p><ol><li>Open <a href="https://github.com/nouhakhyari-sys/jenkins-labs-template" target="_blank" rel="noopener">the template repository</a> › green button <b>Code</b> › <b>Download ZIP</b>. Extract it.</li><li>Copy the folder <code>lab5\calc-web</code> of the ZIP to <code>C:\lab7\calc-web</code> (it holds the folder <code>src</code>).</li><li>In <code>C:\lab7\calc-web</code>, create the file <code>Dockerfile.full</code>:</li></ol><pre><code># Builds the calculator from its source code: no Java and no Jenkins needed on your PC
+FROM eclipse-temurin:21-jdk AS build
+WORKDIR /app
+COPY src/ src/
+RUN javac -d classes src/*.java &amp;&amp; jar cfe calculator-web.jar CalculatorServer -C classes .
+
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app/calculator-web.jar app.jar
+EXPOSE 8080
+CMD [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]</code></pre><ol start="4"><li>Build it, in PowerShell:</li></ol><pre><code>cd C:\lab7
+docker build -f calc-web\Dockerfile.full -t calc-web:1.0.1 calc-web
+docker images calc-web</code></pre><p>You now have <code>calc-web:1.0.1</code>: continue with step 2, which will find it.</p></div></details>
 <div class="prose"><p>The list is sorted <b>as text</b>, not as numbers: <code>1.0.6</code> can appear <b>after</b> <code>1.0.20</code>. Your newest image is the one with the <b>highest last number</b>, not the last line.</p><ol start="2"><li>Let PowerShell find it and save it in the variable <code>$BASE</code>:</li></ol></div>
 <div class="code"><div class="code-cap">PowerShell</div><div class="code-box"><pre><code>$BASE = docker images calc-web --format &quot;{{.Tag}}&quot; | Where-Object { $_ -match &#x27;^1\.0\.\d+$&#x27; -and $_ -ne &#x27;1.0.0&#x27; } | Sort-Object { [version]$_ } | Select-Object -Last 1
 $BASE = &quot;calc-web:$BASE&quot;
