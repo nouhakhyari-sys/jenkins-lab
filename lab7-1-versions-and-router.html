@@ -65,6 +65,7 @@ ENV APP_VERSION=${APP_VERSION}</code></pre><button type="button" class="copy" ar
 docker build --build-arg &quot;BASE=$BASE&quot; --build-arg APP_VERSION=1.0.0 -t calc-web:1.0.0 versions
 docker build --build-arg &quot;BASE=$BASE&quot; --build-arg APP_VERSION=2.0.0 -t calc-web:2.0.0 versions
 docker images calc-web</code></pre><button type="button" class="copy" aria-label="Copy: PowerShell">Copy</button></div></div>
+<details><summary>&quot;A positional parameter cannot be found&quot; after cd, or &quot;path versions not found&quot;</summary><div class="prose"><p>Your folder path has a <b>space</b> (for example <code>C:\Users\Horizon University\Desktop\lab7</code>): PowerShell cuts it in two and <code>cd</code> fails, so the build runs in the wrong folder. Put the path in quotes: <code>cd "C:\Users\Horizon University\Desktop\lab7"</code>, then <code>dir</code> must show <code>router</code>, <code>versions</code>, <code>broken</code>. Simpler: use <code>C:\lab7</code>, a path with no space.</p></div></details>
 <aside class="note">💡 Notepad adds <code>.txt</code> to file names. In PowerShell, <code>dir C:\lab7\versions</code> must show <code>Dockerfile</code>, not <code>Dockerfile.txt</code>. Same for the router files.</aside>
 <div class="prose"><h3>B. Blue runs version 1.0.0</h3><p>A <b>Docker network</b> lets containers talk to each other by name. Create it, then start blue on it:</p></div>
 <div class="code"><div class="code-cap">PowerShell</div><div class="code-box"><pre><code>docker network create calcnet
